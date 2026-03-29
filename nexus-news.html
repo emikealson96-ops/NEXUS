@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS — Global Intelligence, Delivered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --paper: #f5f0e8;
+    --cream: #faf7f2;
+    --accent: #c0392b;
+    --accent2: #1a3a5c;
+    --gold: #b8860b;
+    --muted: #6b6560;
+    --rule: #d4cec5;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+  .ticker-bar { background: var(--accent); color: #fff; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.05em; display: flex; align-items: center; overflow: hidden; height: 32px; position: sticky; top: 0; z-index: 100; }
+  .ticker-label { background: var(--ink); padding: 0 14px; height: 100%; display: flex; align-items: center; font-weight: 500; white-space: nowrap; flex-shrink: 0; gap: 6px; }
+  .ticker-label::after { content: '▶'; font-size: 8px; }
+  .ticker-track { display: flex; animation: ticker 40s linear infinite; white-space: nowrap; }
+  .ticker-track span { padding: 0 40px; opacity: 0.92; }
+  .ticker-track span::before { content: '◆ '; opacity: 0.6; font-size: 8px; }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  .masthead { background: var(--cream); border-bottom: 3px double var(--ink); padding: 24px 0 0; }
+  .masthead-inner { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .masthead-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; }
+  .date-line { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+  .wordmark { text-align: center; flex: 1; }
+  .wordmark h1 { font-family: 'Playfair Display', serif; font-size: clamp(48px, 8vw, 96px); font-weight: 900; letter-spacing: -0.02em; line-height: 1; color: var(--ink); }
+  .wordmark p { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+  .masthead-actions { display: flex; gap: 10px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; border: none; text-decoration: none; transition: all 0.2s; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #a93226; }
+  .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .btn-outline:hover { background: var(--ink); color: var(--cream); }
+
+  nav { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); overflow-x: auto; scrollbar-width: none; }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-inner { max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; }
+  .nav-item { display: flex; align-items: center; padding: 12px 18px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; white-space: nowrap; transition: all 0.2s; }
+  .nav-item:hover, .nav-item.active { color: var(--ink); border-color: var(--accent); }
+
+  .wrapper { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  .hero { display: grid; grid-template-columns: 1fr 340px; gap: 0; border-bottom: 1px solid var(--rule); margin-top: 32px; }
+  .hero-main { border-right: 1px solid var(--rule); padding-right: 32px; padding-bottom: 32px; }
+  .hero-img-placeholder { width: 100%; aspect-ratio: 16/9; background: linear-gradient(135deg, var(--accent2) 0%, #0a1628 100%); display: flex; align-items: flex-end; padding: 24px; position: relative; overflow: hidden; margin-bottom: 20px; }
+  .hero-img-placeholder::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+  .live-badge { background: rgba(192,57,43,0.9); color:#fff; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; padding:4px 10px; position:relative; z-index:1; }
+  .hero-category { display: inline-block; background: var(--accent); color: #fff; font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 10px; margin-bottom: 14px; }
+  .hero-headline { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3.5vw, 44px); font-weight: 900; line-height: 1.15; letter-spacing: -0.02em; margin: 14px 0 12px; color: var(--ink); cursor: pointer; }
+  .hero-headline:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  .hero-deck { font-size: 16px; line-height: 1.65; color: var(--muted); margin-bottom: 18px; }
+  .byline { display: flex; align-items: center; gap: 10px; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; flex-wrap: wrap; }
+  .byline-sep { opacity: 0.4; }
+
+  .hero-sidebar { padding-left: 24px; padding-bottom: 32px; display: flex; flex-direction: column; }
+  .sidebar-title { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); padding-bottom: 10px; border-bottom: 2px solid var(--ink); margin-bottom: 16px; }
+  .sidebar-story { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--rule); cursor: pointer; transition: opacity 0.2s; }
+  .sidebar-story:hover { opacity: 0.7; }
+  .sidebar-story-num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; color: var(--rule); line-height: 1; flex-shrink: 0; width: 36px; }
+  .sidebar-story-text h4 { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--ink); margin-bottom: 4px; }
+  .sidebar-story-text p { font-size: 12px; color: var(--muted); }
+
+  .section { padding: 40px 0; border-bottom: 1px solid var(--rule); }
+  .section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; }
+  .section-label { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: var(--ink); position: relative; }
+  .section-label::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 3px; background: var(--accent); }
+  .section-more { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); text-decoration: none; margin-left: auto; }
+  .section-more:hover { text-decoration: underline; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+
+  .card { cursor: pointer; }
+  .card:hover .card-headline { text-decoration: underline; text-decoration-color: var(--accent); }
+  .card-img-placeholder { width: 100%; aspect-ratio: 3/2; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+  .card-category { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; display: block; }
+  .card-headline { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--ink); margin-bottom: 8px; }
+  .card-excerpt { font-size: 13px; line-height: 1.6; color: var(--muted); margin-bottom: 10px; }
+  .card-meta { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.04em; }
+
+  .opinion-band { background: var(--ink); color: var(--cream); padding: 40px 0; }
+  .opinion-card { background: #1a1a1a; padding: 24px; border-left: 3px solid var(--gold); cursor: pointer; transition: background 0.2s; }
+  .opinion-card:hover { background: #222; }
+  .opinion-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--accent2); margin-bottom: 14px; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 900; color: #fff; }
+  .opinion-author { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .opinion-title { font-size: 11px; color: #888; font-family: 'DM Mono', monospace; margin-bottom: 14px; }
+  .opinion-headline { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; line-height: 1.4; font-style: italic; }
+
+  .regional-tabs { display: flex; border-bottom: 1px solid var(--rule); margin-bottom: 28px; overflow-x: auto; scrollbar-width: none; }
+  .regional-tabs::-webkit-scrollbar { display: none; }
+  .rtab { padding: 10px 20px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; white-space: nowrap; }
+  .rtab.active { color: var(--ink); border-color: var(--accent2); }
+  .rtab:hover { color: var(--ink); }
+
+  .video-card { background: var(--ink); position: relative; cursor: pointer; overflow: hidden; }
+  .video-thumb { width: 100%; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; font-size: 40px; position: relative; }
+  .video-play { position: absolute; width: 52px; height: 52px; background: rgba(255,255,255,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; transition: transform 0.2s; }
+  .video-card:hover .video-play { transform: scale(1.1); }
+  .video-info { padding: 14px; background: #111; }
+  .video-info h4 { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: #fff; line-height: 1.4; margin-bottom: 6px; }
+  .video-info p { font-family: 'DM Mono', monospace; font-size: 10px; color: #888; letter-spacing: 0.04em; }
+
+  .trending-item { display: flex; align-items: flex-start; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--rule); cursor: pointer; }
+  .trending-item:hover { opacity: 0.72; }
+  .trending-rank { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; color: var(--rule); line-height: 1; width: 40px; flex-shrink: 0; }
+  .trending-content h4 { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; line-height: 1.3; color: var(--ink); margin-bottom: 4px; }
+  .trending-content p { font-size: 12px; color: var(--muted); font-family: 'DM Mono', monospace; }
+
+  .newsletter-band { background: var(--accent2); color: #fff; padding: 48px 0; text-align: center; }
+  .newsletter-band h2 { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 900; margin-bottom: 8px; }
+  .newsletter-band > .wrapper > p { color: rgba(255,255,255,0.7); margin-bottom: 28px; }
+  .nl-form { display: flex; max-width: 460px; margin: 0 auto; }
+  .nl-input { flex: 1; padding: 14px 18px; border: 1px solid rgba(255,255,255,0.2); font-family: 'DM Sans', sans-serif; font-size: 14px; background: rgba(255,255,255,0.1); color: #fff; outline: none; }
+  .nl-input::placeholder { color: rgba(255,255,255,0.45); }
+  .nl-btn { padding: 14px 24px; background: var(--accent); color: #fff; border: none; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; }
+  .nl-btn:hover { background: #a93226; }
+  .nl-trust { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.05em; color: rgba(255,255,255,0.4); margin-top: 14px; }
+
+  .tag { display: inline-block; padding: 3px 8px; background: var(--rule); font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 2px; cursor: pointer; transition: all 0.2s; }
+  .tag:hover { background: var(--ink); color: var(--cream); }
+
+  .live-dot { display: inline-block; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; margin-right: 6px; animation: pulse 1.5s ease infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+
+  /* ARTICLE OVERLAY */
+  .article-overlay { display: none; position: fixed; inset: 0; background: var(--cream); z-index: 200; overflow-y: auto; }
+  .article-overlay.open { display: block; animation: fadeUp 0.3s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .article-close { position: sticky; top: 0; background: var(--cream); border-bottom: 1px solid var(--rule); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; z-index: 10; }
+  .close-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--ink); line-height: 1; }
+  .share-bar { display: flex; gap: 10px; }
+  .share-btn { padding: 6px 14px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--rule); background: none; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+  .share-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .article-body { max-width: 680px; margin: 0 auto; padding: 40px 24px 80px; }
+  .article-category { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+  .article-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 42px); font-weight: 900; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 14px; }
+  .article-deck { font-size: 18px; line-height: 1.6; color: var(--muted); margin-bottom: 22px; font-style: italic; }
+  .article-byline { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: 28px; }
+  .byline-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--accent2); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; flex-shrink: 0; }
+  .byline-info { font-size: 13px; }
+  .byline-info strong { display: block; font-weight: 600; }
+  .byline-info span { color: var(--muted); font-family: 'DM Mono', monospace; font-size: 11px; }
+  .article-hero-img { width: 100%; aspect-ratio: 16/9; background: linear-gradient(135deg, var(--accent2), #0a0a0a); margin-bottom: 10px; display: flex; align-items: center; justify-content: center; font-size: 60px; }
+  .img-caption { font-size: 12px; color: var(--muted); font-style: italic; margin-bottom: 28px; }
+  .article-text p { font-size: 17px; line-height: 1.8; margin-bottom: 20px; color: #1a1a1a; }
+  .key-takeaways { background: #f0ebe0; border-left: 4px solid var(--accent2); padding: 22px 24px; margin: 32px 0; }
+  .key-takeaways h3 { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent2); margin-bottom: 12px; }
+  .key-takeaways ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .key-takeaways li { font-size: 14px; line-height: 1.5; padding-left: 20px; position: relative; }
+  .key-takeaways li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+  .pullquote { border-top: 3px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 24px 0; margin: 32px 0; }
+  .pullquote p { font-family: 'Playfair Display', serif !important; font-size: 22px !important; font-style: italic; line-height: 1.4 !important; color: var(--ink) !important; margin: 0 !important; }
+  .subscribe-cta { background: var(--accent); color: #fff; padding: 28px; text-align: center; margin: 40px 0; }
+  .subscribe-cta h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 8px; }
+  .subscribe-cta p { font-size: 14px; opacity: 0.85; margin-bottom: 18px; }
+  .read-next { margin-top: 48px; }
+  .read-next h3 { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 20px; }
+
+  footer { background: var(--ink); color: var(--cream); padding: 48px 0 24px; }
+  .footer-top { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 40px; }
+  .footer-brand h2 { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; margin-bottom: 10px; }
+  .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+  .footer-col h4 { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 14px; }
+  .footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.7); text-decoration: none; margin-bottom: 8px; transition: color 0.2s; }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 0.04em; }
+  .footer-socials { display: flex; gap: 14px; }
+  .footer-socials a { color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .footer-socials a:hover { color: #fff; }
+
+  .dark-toggle { background: none; border: 1.5px solid var(--rule); padding: 6px 12px; cursor: pointer; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+  .dark-toggle:hover { border-color: var(--ink); color: var(--ink); }
+
+  body.dark { --ink: #f5f0e8; --paper: #0d0d0d; --cream: #111; --muted: #888; --rule: #2a2a2a; }
+  body.dark .masthead { background: var(--cream); }
+  body.dark nav { background: var(--cream); }
+  body.dark .key-takeaways { background: #1a1a1a; }
+  body.dark .article-overlay, body.dark .article-close { background: var(--cream); }
+  body.dark .article-text p { color: #ccc; }
+  body.dark footer { background: #0a0a0a; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-main { border-right: none; padding-right: 0; border-bottom: 1px solid var(--rule); padding-bottom: 24px; margin-bottom: 24px; }
+    .hero-sidebar { padding-left: 0; }
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .grid-4 { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .masthead-top { flex-direction: column; gap: 12px; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .nl-form { flex-direction: column; }
+    .share-bar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker-bar">
+  <div class="ticker-label">BREAKING</div>
+  <div class="ticker-track">
+    <span>EU leaders convene emergency summit on energy crisis</span>
+    <span>Fed signals pause in rate hike cycle amid cooling inflation</span>
+    <span>South Korea &amp; Japan reach historic security agreement</span>
+    <span>WHO declares end to mpox public health emergency</span>
+    <span>SpaceX Starship completes sixth test flight successfully</span>
+    <span>UK economy grows 0.4% in Q1, beating forecasts</span>
+    <span>Gaza ceasefire talks resume in Cairo with new framework</span>
+    <span>EU leaders convene emergency summit on energy crisis</span>
+    <span>Fed signals pause in rate hike cycle amid cooling inflation</span>
+    <span>South Korea &amp; Japan reach historic security agreement</span>
+    <span>WHO declares end to mpox public health emergency</span>
+    <span>SpaceX Starship completes sixth test flight successfully</span>
+    <span>UK economy grows 0.4% in Q1, beating forecasts</span>
+    <span>Gaza ceasefire talks resume in Cairo with new framework</span>
+  </div>
+</div>
+
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-top">
+      <div class="date-line">Sunday, 29 March 2026 &nbsp;&middot;&nbsp; Est. 2026</div>
+      <div class="wordmark">
+        <h1>NEXUS</h1>
+        <p>Global Intelligence, Delivered in Seconds</p>
+      </div>
+      <div class="masthead-actions">
+        <button class="dark-toggle" onclick="toggleDark()">🌙 Dark</button>
+        <a class="btn btn-outline" href="#">Sign In</a>
+        <a class="btn btn-primary" href="#">Subscribe</a>
+      </div>
+    </div>
+  </div>
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-item active" href="#">Home</a>
+      <a class="nav-item" href="#">World</a>
+      <a class="nav-item" href="#">Politics</a>
+      <a class="nav-item" href="#">Economy</a>
+      <a class="nav-item" href="#">Technology</a>
+      <a class="nav-item" href="#">Climate</a>
+      <a class="nav-item" href="#">Health</a>
+      <a class="nav-item" href="#">Science</a>
+      <a class="nav-item" href="#">Culture</a>
+      <a class="nav-item" href="#">Opinion</a>
+      <a class="nav-item" href="#">Video</a>
+    </div>
+  </nav>
+</div>
+
+<main>
+  <div class="wrapper" style="padding-top:0; padding-bottom:0;">
+    <div class="hero">
+      <div class="hero-main">
+        <div class="hero-img-placeholder">
+          <span style="font-size:80px; opacity:0.12; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);">🌍</span>
+          <div class="live-badge"><span class="live-dot"></span>LIVE COVERAGE</div>
+        </div>
+        <span class="hero-category">World Affairs</span>
+        <h2 class="hero-headline" onclick="openArticle()">G20 Leaders Reach Landmark Deal on Global AI Governance Framework</h2>
+        <p class="hero-deck">After 72 hours of negotiations, world leaders agreed on a binding framework to regulate artificial intelligence — the most significant multilateral technology accord since the Paris Agreement on climate.</p>
+        <div class="byline">
+          <span>By <strong>Amara Osei-Bonsu</strong></span>
+          <span class="byline-sep">&middot;</span>
+          <span>Senior World Correspondent</span>
+          <span class="byline-sep">&middot;</span>
+          <span>29 Mar 2026, 08:42 GMT</span>
+          <span class="byline-sep">&middot;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+      <div class="hero-sidebar">
+        <div class="sidebar-title">Top Stories</div>
+        <div class="sidebar-story" onclick="openArticle()">
+          <div class="sidebar-story-num">01</div>
+          <div class="sidebar-story-text"><h4>Federal Reserve Holds Rates as Inflation Cools to 2.1%</h4><p>Economy &middot; 4 min read</p></div>
+        </div>
+        <div class="sidebar-story" onclick="openArticle()">
+          <div class="sidebar-story-num">02</div>
+          <div class="sidebar-story-text"><h4>Ukraine Ceasefire Talks Enter Critical Phase in Vienna</h4><p>World &middot; 8 min read</p></div>
+        </div>
+        <div class="sidebar-story" onclick="openArticle()">
+          <div class="sidebar-story-num">03</div>
+          <div class="sidebar-story-text"><h4>Tesla Unveils Robotaxi Network Spanning 40 US Cities</h4><p>Technology &middot; 5 min read</p></div>
+        </div>
+        <div class="sidebar-story" onclick="openArticle()">
+          <div class="sidebar-story-num">04</div>
+          <div class="sidebar-story-text"><h4>NHS Reports Breakthrough in Early Alzheimer's Detection</h4><p>Health &middot; 3 min read</p></div>
+        </div>
+        <div class="sidebar-story" onclick="openArticle()">
+          <div class="sidebar-story-num">05</div>
+          <div class="sidebar-story-text"><h4>China's Economy Grows 5.2% — Fastest in Three Years</h4><p>Economy &middot; 5 min read</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrapper">
+      <div class="section-header">
+        <h2 class="section-label">Top Stories</h2>
+        <a href="#" class="section-more">View All &rarr;</a>
+      </div>
+      <div class="grid-3">
+        <div class="card" onclick="openArticle()">
+          <div class="card-img-placeholder" style="background: linear-gradient(135deg, #2c3e50, #1a252f);">🏛️</div>
+          <span class="card-category">Politics</span>
+          <h3 class="card-headline">Congress Passes Sweeping Housing Reform Bill After Months of Deadlock</h3>
+          <p class="card-excerpt">Bipartisan legislation aims to add 2 million homes to the market by 2030, with major incentives for urban construction.</p>
+          <div class="card-meta">Martha Reyes &middot; 29 Mar &middot; 7 min</div>
+        </div>
+        <div class="card" onclick="openArticle()">
+          <div class="card-img-placeholder" style="background: linear-gradient(135deg, #27ae60, #145a32);">🌿</div>
+          <span class="card-category">Climate</span>
+          <h3 class="card-headline">Arctic Sea Ice Reaches Record Extent — Scientists Cautiously Optimistic</h3>
+          <p class="card-excerpt">Satellite data shows a significant rebound driven by reduced emissions and favourable weather patterns across the polar region.</p>
+          <div class="card-meta">Dr. Lena Fischer &middot; 28 Mar &middot; 5 min</div>
+        </div>
+        <div class="card" onclick="openArticle()">
+          <div class="card-img-placeholder" style="background: linear-gradient(135deg, #8e44ad, #4a235a);">💻</div>
+          <span class="card-category">Technology</span>
+          <h3 class="card-headline">Anthropic's New Model Solves 10-Year-Old Protein Folding Problem</h3>
+          <p class="card-excerpt">Researchers say the breakthrough could accelerate drug discovery by a decade, opening new frontiers in cancer treatment.</p>
+          <div class="card-meta">James Okonkwo &middot; 29 Mar &middot; 6 min</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="opinion-band">
+    <div class="wrapper">
+      <div class="section-header">
+        <h2 class="section-label" style="color:#f5f0e8;">Opinion &amp; Analysis</h2>
+        <a href="#" class="section-more" style="color: var(--gold);">All Opinion &rarr;</a>
+      </div>
+      <div class="grid-3">
+        <div class="opinion-card" onclick="openArticle()">
+          <div class="opinion-avatar">AK</div>
+          <div class="opinion-author">Aisha Kamara</div>
+          <div class="opinion-title">Senior Political Analyst</div>
+          <div class="opinion-headline">"The AI governance deal is ambitious — but the enforcement mechanisms are worryingly vague"</div>
+        </div>
+        <div class="opinion-card" onclick="openArticle()">
+          <div class="opinion-avatar" style="background:#c0392b;">TH</div>
+          <div class="opinion-author">Thomas Hartmann</div>
+          <div class="opinion-title">Chief Economics Correspondent</div>
+          <div class="opinion-headline">"Rate cuts are coming. The question is whether they arrive soon enough for struggling homeowners"</div>
+        </div>
+        <div class="opinion-card" onclick="openArticle()">
+          <div class="opinion-avatar" style="background:#27ae60;">SL</div>
+          <div class="opinion-author">Sun Li</div>
+          <div class="opinion-title">Asia-Pacific Desk</div>
+          <div class="opinion-headline">"China's growth numbers are impressive — but structural problems beneath the surface deserve scrutiny"</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrapper">
+      <div class="section-header">
+        <h2 class="section-label">Regional News</h2>
+      </div>
+      <div class="regional-tabs">
+        <div class="rtab active" onclick="setTab(this)">Americas</div>
+        <div class="rtab" onclick="setTab(this)">Europe</div>
+        <div class="rtab" onclick="setTab(this)">Asia-Pacific</div>
+        <div class="rtab" onclick="setTab(this)">Middle East</div>
+        <div class="rtab" onclick="setTab(this)">Africa</div>
+        <div class="rtab" onclick="setTab(this)">UK &amp; Ireland</div>
+      </div>
+      <div class="grid-4">
+        <div class="card" onclick="openArticle()">
+          <div class="card-img-placeholder" style="background: linear-gradient(135deg, #c0392b, #7b241c);">🇺🇸</div>
+          <span class="card-category">Americas</span>
+          <h3 class="card-headline">California Declares First Water Surplus in a Decade</h3>
+          <div class="card-meta">29 Mar &middot; 4 min</div>
+        </div>
+        <div class="card" onclick="openArticle()">
+          <div class="card-img-placeholder" style="background: linear-gradient(135deg, #e67e22, #784212);">🇧🇷</div>
+          <span class="card-category">Americas</span>
+          <h3 class="card-headline">Brazil's New Digital Currency Goes Live in 15 States</h3>
+          <div class="card-meta">28 Mar &middot; 3 min</div>
+        </div>
+        <div class="card" onclick="openArticle()">
+          <div class="card-img-placeholder" style="background: linear-gradient(135deg, #2980b9, #1a5276);">🇨🇦</div>
+          <span class="card-category">Americas</span>
+          <h3 class="card-headline">Canada Announces $40B Clean Energy Investment Corridor</h3>
+          <div class="card-meta">27 Mar &middot; 5 min</div>
+        </div>
+        <div class="card" onclick="openArticle()">
+          <div class="card-img-placeholder" style="background: linear-gradient(135deg, #16a085, #0e6655);">🇲🇽</div>
+          <span class="card-category">Americas</span>
+          <h3 class="card-headline">Mexico City's New Metro Line Opens Amid Record Ridership</h3>
+          <div class="card-meta">29 Mar &middot; 3 min</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrapper">
+      <div class="section-header">
+        <h2 class="section-label">Video</h2>
+        <a href="#" class="section-more">Watch More &rarr;</a>
+      </div>
+      <div class="grid-4">
+        <div class="video-card" onclick="openArticle()">
+          <div class="video-thumb" style="background: linear-gradient(135deg, #1a3a5c, #0a0a0a);">🌐<div class="video-play">&#9654;</div></div>
+          <div class="video-info"><h4>G20 Summit: Inside the AI Deal Negotiations</h4><p>14:22 &middot; World Affairs</p></div>
+        </div>
+        <div class="video-card" onclick="openArticle()">
+          <div class="video-thumb" style="background: linear-gradient(135deg, #27ae60, #0e5e30);">🌿<div class="video-play">&#9654;</div></div>
+          <div class="video-info"><h4>Arctic Ice: What the Data Actually Shows</h4><p>8:45 &middot; Climate</p></div>
+        </div>
+        <div class="video-card" onclick="openArticle()">
+          <div class="video-thumb" style="background: linear-gradient(135deg, #8e44ad, #3d1a5c);">💊<div class="video-play">&#9654;</div></div>
+          <div class="video-info"><h4>Alzheimer's Test: How It Works</h4><p>6:12 &middot; Health</p></div>
+        </div>
+        <div class="video-card" onclick="openArticle()">
+          <div class="video-thumb" style="background: linear-gradient(135deg, #c0392b, #5b1010);">🚗<div class="video-play">&#9654;</div></div>
+          <div class="video-info"><h4>Tesla Robotaxi: We Rode in One</h4><p>11:38 &middot; Technology</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrapper">
+      <div class="grid-2">
+        <div>
+          <div class="section-header"><h2 class="section-label">Trending Now</h2></div>
+          <div class="trending-item" onclick="openArticle()">
+            <div class="trending-rank">01</div>
+            <div class="trending-content"><h4>G20 AI Deal: What It Means For You</h4><p>94,201 reads this hour</p></div>
+          </div>
+          <div class="trending-item" onclick="openArticle()">
+            <div class="trending-rank">02</div>
+            <div class="trending-content"><h4>Fed Holds Rates — When Will Cuts Come?</h4><p>61,445 reads this hour</p></div>
+          </div>
+          <div class="trending-item" onclick="openArticle()">
+            <div class="trending-rank">03</div>
+            <div class="trending-content"><h4>Ukraine Peace Talks: Latest Developments</h4><p>52,890 reads this hour</p></div>
+          </div>
+          <div class="trending-item" onclick="openArticle()">
+            <div class="trending-rank">04</div>
+            <div class="trending-content"><h4>Housing Bill: What Changes in Your Area</h4><p>44,212 reads this hour</p></div>
+          </div>
+          <div class="trending-item" onclick="openArticle()">
+            <div class="trending-rank">05</div>
+            <div class="trending-content"><h4>Protein Folding Breakthrough Explained</h4><p>39,007 reads this hour</p></div>
+          </div>
+        </div>
+        <div>
+          <div class="section-header"><h2 class="section-label">Topics</h2></div>
+          <div style="line-height:2.4;">
+            <span class="tag">AI Regulation</span><span class="tag">Ukraine</span><span class="tag">Federal Reserve</span><span class="tag">Housing</span><span class="tag">Climate</span><span class="tag">Elections 2026</span><span class="tag">Gaza</span><span class="tag">China</span><span class="tag">NHS</span><span class="tag">Tesla</span><span class="tag">G20</span><span class="tag">Space</span><span class="tag">Inflation</span><span class="tag">Trade War</span><span class="tag">Arctic</span><span class="tag">Middle East</span><span class="tag">Biotechnology</span><span class="tag">Nuclear</span><span class="tag">Africa</span><span class="tag">Cybersecurity</span><span class="tag">Brazil</span><span class="tag">India</span><span class="tag">Crypto</span><span class="tag">Labour Market</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="newsletter-band">
+    <div class="wrapper">
+      <h2>The 60-Second Briefing</h2>
+      <p>Everything that matters, every morning. No fluff. No clickbait. Just facts.</p>
+      <div class="nl-form">
+        <input class="nl-input" type="email" placeholder="Your email address">
+        <button class="nl-btn">Subscribe Free</button>
+      </div>
+      <p class="nl-trust">🔒 No spam. Unsubscribe anytime. 240,000+ readers.</p>
+    </div>
+  </div>
+</main>
+
+<!-- ARTICLE OVERLAY -->
+<div class="article-overlay" id="articleOverlay">
+  <div class="article-close">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <button class="close-btn" onclick="closeArticle()">&times;</button>
+      <span style="font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);">World Affairs</span>
+    </div>
+    <div class="share-bar">
+      <button class="share-btn">&#120143; Share</button>
+      <button class="share-btn">&#128228; Save</button>
+      <button class="share-btn">&#128279; Copy Link</button>
+    </div>
+  </div>
+  <div class="article-body">
+    <div class="article-category"><span class="live-dot"></span>Live &middot; World Affairs</div>
+    <h1 class="article-title">G20 Leaders Reach Landmark Deal on Global AI Governance Framework</h1>
+    <p class="article-deck">After 72 hours of negotiations, world leaders agreed on a binding framework to regulate artificial intelligence development — the most significant multilateral technology accord since the Paris Agreement.</p>
+    <div class="article-byline">
+      <div class="byline-avatar">AO</div>
+      <div class="byline-info">
+        <strong>Amara Osei-Bonsu</strong>
+        <span>Senior World Correspondent &middot; 29 Mar 2026, 08:42 GMT &middot; 6 min read</span>
+      </div>
+    </div>
+    <div class="article-hero-img">🌍</div>
+    <p class="img-caption">G20 leaders at the official summit in Cape Town, South Africa. (Nexus/AP)</p>
+    <div class="article-text">
+      <p>World leaders from the Group of Twenty nations signed a landmark accord on artificial intelligence governance Sunday, concluding three days of tense negotiations in Cape Town that diplomats described as the most consequential technology talks in a generation.</p>
+      <div class="key-takeaways">
+        <h3>What You Need to Know</h3>
+        <ul>
+          <li>All 20 nations agreed to binding safety standards for frontier AI systems above a compute threshold</li>
+          <li>A new international body — the Global AI Safety Institute — will oversee compliance and audits</li>
+          <li>The deal includes a moratorium on autonomous AI weapons systems for at least five years</li>
+          <li>Developing nations secured guaranteed access to AI tools under a technology-sharing clause</li>
+          <li>The framework must be ratified by national parliaments within 18 months to take effect</li>
+        </ul>
+      </div>
+      <p>The agreement, formally titled the Cape Town Accord, establishes minimum safety standards for so-called "frontier" AI models and creates an independent international body empowered to conduct audits of major AI laboratories.</p>
+      <div class="pullquote">
+        <p>"This is a first — imperfect, but essential. The alternative was a race to the bottom that no nation would win."</p>
+      </div>
+      <p>Negotiators from the United States and China, whose rivalry has defined global AI competition for the past five years, both described the deal as a major compromise. American officials agreed to include binding language on transparency requirements that Beijing had previously resisted, while China dropped its objections to third-party auditing provisions.</p>
+      <p>Critics from civil society groups were quick to note significant gaps, particularly around enforcement. The accord relies heavily on self-reporting by AI companies, with independent inspections limited to cases where a supermajority of member states agree one is warranted.</p>
+      <div class="subscribe-cta">
+        <h3>Read Without Limits</h3>
+        <p>Subscribe to Nexus for full access to our journalism, analysis, and investigative reporting.</p>
+        <a class="btn btn-primary" href="#" style="margin: 0 auto; display:inline-flex;">Start Free Trial &rarr;</a>
+      </div>
+      <div class="read-next">
+        <h3>Read Next</h3>
+        <div class="grid-2" style="gap:24px;">
+          <div class="card">
+            <span class="card-category">Economy</span>
+            <h3 class="card-headline">Federal Reserve Holds Rates as Inflation Cools to 2.1%</h3>
+            <div class="card-meta">29 Mar &middot; 4 min read</div>
+          </div>
+          <div class="card">
+            <span class="card-category">Technology</span>
+            <h3 class="card-headline">What the AI Governance Deal Means for Silicon Valley</h3>
+            <div class="card-meta">29 Mar &middot; 5 min read</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrapper">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h2>NEXUS</h2>
+        <p>Global intelligence, delivered in seconds. Trusted by 4 million readers in 180 countries.</p>
+        <p style="margin-top:12px; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.08em; color:rgba(255,255,255,0.25);">NO CLICKBAIT. JUST FACTS.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Sections</h4>
+        <a href="#">World</a><a href="#">Politics</a><a href="#">Economy</a><a href="#">Technology</a><a href="#">Climate</a><a href="#">Health</a><a href="#">Opinion</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Nexus</a><a href="#">Our Journalists</a><a href="#">Editorial Standards</a><a href="#">Corrections</a><a href="#">Advertise</a><a href="#">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Subscribe</h4>
+        <a href="#">Newsletter</a><a href="#">Digital Edition</a><a href="#">Nexus Pro</a><a href="#">Push Notifications</a><a href="#">RSS Feeds</a><a href="#">Podcasts</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Nexus Global Media Ltd. All rights reserved.</span>
+      <div class="footer-socials">
+        <a href="#">&#120143;</a><a href="#">in</a><a href="#">f</a><a href="#">&#9654;</a>
+      </div>
+      <span>Privacy &middot; Terms &middot; Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function openArticle() {
+    document.getElementById('articleOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('articleOverlay').scrollTop = 0;
+  }
+  function closeArticle() {
+    document.getElementById('articleOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function toggleDark() {
+    document.body.classList.toggle('dark');
+    document.querySelector('.dark-toggle').textContent = document.body.classList.contains('dark') ? '☀️ Light' : '🌙 Dark';
+  }
+  function setTab(el) {
+    document.querySelectorAll('.rtab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeArticle(); });
+</script>
+</body>
+</html>
